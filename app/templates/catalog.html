@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог товаров</title>
+</head>
+<body>
+
+<nav>
+    <a href="/">Главная</a> |
+    <a href="/catalog">Каталог</a> |
+    <a href="/cart">Корзина ({{ cart_count }})</a> |
+    <a href="/docs">Swagger</a>
+</nav>
+
+<h1>Каталог товаров</h1>
+
+<ul>
+    {% for product in products %}
+        <li>
+            <b>{{ product.name }}</b><br>
+            Цена: {{ product.price }}<br>
+            <button onclick="addToCart({{ product.id }})">Добавить в корзину</button>
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="/cart">Перейти в корзину</a>
+
+<script>
+function addToCart(productId) {
+    fetch(`/cart/add/${productId}`, { method: "POST" })
+        .then(res => res.json())
+        .then(data => {
+            alert("Добавлено в корзину!");
+            location.reload();
+        });
+}
+</script>
+
+</body>
+</html>

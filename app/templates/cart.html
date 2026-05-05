@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+</head>
+<body>
+
+<h1>Корзина</h1>
+
+{% if cart_items %}
+    <ul>
+        {% for item in cart_items %}
+            <li>
+                <b>{{ item.product.name }}</b> —
+                {{ item.product.price }}$ × {{ item.quantity }} шт. =
+                {{ item.total }}$
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h2>Итого: {{ total_sum }}$</h2>
+{% else %}
+    <p>Ваша корзина пуста</p>
+{% endif %}
+
+<a href="/catalog">Назад в каталог</a>
+
+</body>
+</html>
